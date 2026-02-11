@@ -2,7 +2,7 @@ import { FileText, Lightbulb, PenTool } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-slate-200 bg-white py-8 mt-12">
+    <footer className="relative z-50 border-t border-slate-200 bg-white py-8 mt-12">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
@@ -19,14 +19,14 @@ const Footer = () => {
           <nav className="flex items-center gap-8">
             <a
               href="#"
-              className="group flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-indigo-600"
+              className="group flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
             >
               <FileText className="h-4 w-4 stroke-2 group-hover:stroke-indigo-600" />
               <span>Documentation</span>
             </a>
             <a
               href="#"
-              className="group flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-indigo-600"
+              className="group flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
             >
               <Lightbulb className="h-4 w-4 stroke-2 group-hover:stroke-indigo-600" />
               <span>Support</span>
@@ -34,7 +34,7 @@ const Footer = () => {
           </nav>
 
           {/* Copyright */}
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} Parallax. All rights reserved.
           </p>
         </div>

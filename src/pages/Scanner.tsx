@@ -72,10 +72,10 @@ export default function Scanner() {
     };
 
     return (
-        <div className="min-h-screen bg-background flex flex-col">
+        <div className="min-h-screen bg-background flex flex-col overflow-x-hidden">
             <Navbar />
 
-            <main className="flex-1 container mx-auto px-4 pt-32 pb-20 relative">
+            <main className="flex-1 container mx-auto px-4 pt-20 md:pt-32 pb-12 md:pb-20 relative">
                 {/* Background Decor */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 pointer-events-none">
                     <div className="absolute top-20 left-20 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl mix-blend-multiply animate-blob" />
@@ -83,13 +83,13 @@ export default function Scanner() {
                     <div className="absolute -bottom-32 left-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl mix-blend-multiply animate-blob animation-delay-4000" />
                 </div>
 
-                <div className="max-w-6xl mx-auto space-y-12">
+                <div className="w-full max-w-6xl mx-auto space-y-6 md:space-y-12">
                     {/* Header */}
                     <div className="text-center space-y-4">
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="font-editorial text-5xl md:text-6xl font-bold text-slate-900 tracking-tight"
+                            className="font-editorial text-3xl md:text-6xl font-bold text-slate-900 tracking-tight"
                         >
                             Semantic Scanner
                         </motion.h1>
@@ -103,9 +103,9 @@ export default function Scanner() {
                         </motion.p>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
                         {/* Main Scanner Card */}
-                        <div className="lg:col-span-8">
+                        <div className="lg:col-span-8 w-full">
                             <AnimatePresence mode="wait">
                                 {!file ? (
                                     <motion.div
@@ -113,12 +113,12 @@ export default function Scanner() {
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, scale: 0.95 }}
-                                        className="bg-white/80 backdrop-blur-xl rounded-[2.5rem] p-2 border border-white/20 shadow-xl shadow-slate-200/40 ring-1 ring-slate-100"
+                                        className="w-full bg-white/80 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.5rem] p-2 border border-white/20 shadow-xl shadow-slate-200/40 ring-1 ring-slate-100"
                                     >
                                         <div
                                             {...getRootProps()}
                                             className={cn(
-                                                "min-h-[500px] rounded-[2rem] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all duration-500 group relative overflow-hidden",
+                                                "min-h-[300px] md:min-h-[500px] rounded-[1.2rem] md:rounded-[2rem] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all duration-500 group relative overflow-hidden",
                                                 isDragActive
                                                     ? "border-indigo-500 bg-indigo-50/30"
                                                     : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50/50"
@@ -129,9 +129,9 @@ export default function Scanner() {
                                             {/* Grid Pattern */}
                                             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
-                                            <div className="relative z-10 flex flex-col items-center gap-6 p-8 text-center max-w-md">
-                                                <div className="h-24 w-24 rounded-3xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_20px_40px_rgb(79,70,229,0.15)] transition-all duration-500 ring-1 ring-slate-100/50">
-                                                    <UploadCloud className={cn("h-10 w-10 transition-colors duration-500", isDragActive ? "text-indigo-600 fill-indigo-100" : "text-slate-400 group-hover:text-indigo-500")} />
+                                            <div className="relative z-10 flex flex-col items-center gap-4 md:gap-6 p-4 md:p-8 text-center max-w-md">
+                                                <div className="h-20 w-20 md:h-24 md:w-24 rounded-3xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_20px_40px_rgb(79,70,229,0.15)] transition-all duration-500 ring-1 ring-slate-100/50">
+                                                    <UploadCloud className={cn("h-6 w-6 md:h-10 md:w-10 transition-colors duration-500", isDragActive ? "text-indigo-600 fill-indigo-100" : "text-slate-400 group-hover:text-indigo-500")} />
                                                 </div>
                                                 <div className="space-y-2">
                                                     <h3 className="font-editorial text-2xl font-bold text-slate-900 group-hover:text-indigo-900 transition-colors">
@@ -157,7 +157,7 @@ export default function Scanner() {
                                     >
                                         {/* Scanning State */}
                                         {isScanning ? (
-                                            <div className="bg-white rounded-[2.5rem] p-12 border border-slate-100 shadow-xl shadow-slate-200/50 relative overflow-hidden text-center min-h-[500px] flex flex-col items-center justify-center">
+                                            <div className="bg-white rounded-[1.5rem] md:rounded-[2.5rem] p-8 md:p-12 border border-slate-100 shadow-xl shadow-slate-200/50 relative overflow-hidden text-center min-h-[300px] md:min-h-[500px] flex flex-col items-center justify-center">
                                                 <div className="h-24 w-24 rounded-full bg-indigo-50 flex items-center justify-center mb-8 relative">
                                                     <div className="absolute inset-0 rounded-full border-4 border-indigo-100 border-t-indigo-500 animate-spin" />
                                                     <Scan className="h-10 w-10 text-indigo-600" />
@@ -205,8 +205,8 @@ export default function Scanner() {
                         </div>
 
                         {/* Sidebar */}
-                        <div className="lg:col-span-4 relative">
-                            <div className="sticky top-32">
+                        <div className="lg:col-span-4 relative w-full">
+                            <div className="relative lg:sticky lg:top-32">
                                 <div className="absolute -inset-4 bg-gradient-to-b from-slate-100/50 to-transparent blur-xl -z-10 rounded-[3rem]" />
                                 <ChatbotPreview />
                                 <p className="text-center text-xs text-slate-400 mt-6 max-w-xs mx-auto">

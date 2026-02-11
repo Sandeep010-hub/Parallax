@@ -31,7 +31,7 @@ export default function Home() {
                 <span className="text-slate-400">of Academic Search</span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-md leading-relaxed">
-                PlagioSense redefines how you verify originality.
+                Parallax redefines how you verify originality.
                 Using high-dimensional vector embeddings to detect semantic similarity beyond simple text matching.
               </p>
 
@@ -70,7 +70,7 @@ export default function Home() {
 
       {/* Footer minimal */}
       <footer className="py-8 border-t border-border text-center text-sm text-muted-foreground">
-        © 2026 PlagioSense. Built with Heizen Design System.
+        © 2026 Parallax. Built with Heizen Design System.
       </footer>
     </div>
   );

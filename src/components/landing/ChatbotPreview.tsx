@@ -60,7 +60,7 @@ export function ChatbotPreview() {
     };
 
     return (
-        <div className="relative flex h-[450px] w-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-200/50 transition-all hover:shadow-slate-300/50 dark:bg-slate-900 dark:border-slate-800">
+        <div className="relative flex h-[350px] md:h-[450px] w-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-200/50 transition-all hover:shadow-slate-300/50 dark:bg-slate-900 dark:border-slate-800">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-100 bg-white/80 p-4 px-6 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80">
                 <div className="flex items-center gap-3">

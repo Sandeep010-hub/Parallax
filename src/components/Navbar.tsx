@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
-import { Shield, User, Github, Linkedin, LogOut, PenTool } from "lucide-react";
+import { Shield, User, Github, Linkedin, LogOut, PenTool, Menu } from "lucide-react";
 import { Button } from "./ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
@@ -15,7 +16,7 @@ export default function Navbar() {
   const location = useLocation();
   const { isAuthenticated, logout } = useAuth();
   const { scrollY } = useScroll();
-  const navHeight = useTransform(scrollY, [0, 80], ["5rem", "3.5rem"]);
+  const navHeight = useTransform(scrollY, [0, 80], ["4rem", "3.5rem"]);
 
   return (
     <motion.nav
@@ -55,7 +56,81 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Mobile Menu */}
+        <div className="flex items-center gap-2 md:hidden">
+          {isAuthenticated ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-full text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 border border-transparent hover:border-indigo-100"
+              onClick={logout}
+              aria-label="Log out"
+            >
+              <LogOut className="h-5 w-5 stroke-2" />
+            </Button>
+          ) : (
+            <Button
+              variant="default"
+              size="sm"
+              className="rounded-full bg-slate-900 text-white hover:bg-slate-800 shadow-lg shadow-slate-900/20 border border-transparent hover:border-slate-700 transition-all duration-300"
+              asChild
+            >
+              <Link to="/auth/login" className="flex items-center gap-2 px-4">
+                <User className="h-4 w-4 stroke-2" />
+                <span>Sign in</span>
+              </Link>
+            </Button>
+          )}
+
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="rounded-full text-slate-900">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <div className="flex flex-col gap-6 mt-8">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    className={cn(
+                      "text-lg font-medium transition-colors",
+                      location.pathname === link.path
+                        ? "text-indigo-600"
+                        : "text-slate-600 hover:text-slate-900"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="flex gap-4 mt-4">
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 text-slate-400 transition-colors hover:text-indigo-600 hover:bg-indigo-50 rounded-lg"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="h-5 w-5 stroke-2" />
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 text-slate-400 transition-colors hover:text-indigo-600 hover:bg-indigo-50 rounded-lg"
+                    aria-label="GitHub"
+                  >
+                    <Github className="h-5 w-5 stroke-2" />
+                  </a>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-2">
           <a
             href="https://linkedin.com"
             target="_blank"
